@@ -1,0 +1,423 @@
+Quiero que desarrolles una página web estática para GitHub Pages llamada “Semáforo de confianza en la IA”.
+
+La página será usada en una dinámica de clase. Cada participante entrará desde su celular mediante un link o QR, responderá una serie de preguntas tipo semáforo y al final recibirá un análisis individual sobre cuánto confiaría en la inteligencia artificial para tomar decisiones personales.
+
+IMPORTANTE:
+No quiero servidor backend.
+No quiero Flask.
+No quiero SQL.
+No quiero Firebase.
+No quiero base de datos.
+No quiero recolectar respuestas grupales.
+Todo debe funcionar de forma estática con HTML, CSS y JavaScript.
+Las respuestas deben guardarse localmente en el navegador del usuario usando localStorage.
+
+OBJETIVO DE LA WEB
+
+Crear una experiencia tipo cuestionario interactivo, parecida a una dinámica tipo Kahoot individual, donde cada persona responde preguntas y al final obtiene:
+
+* Su nivel individual de confianza en la IA.
+* Un score numérico.
+* Una interpretación breve.
+* Un desglose por pregunta.
+* Una reflexión final sobre autonomía, dependencia y criterio humano.
+
+TECNOLOGÍAS
+
+Usar únicamente:
+
+* HTML
+* CSS
+* JavaScript vanilla
+
+Debe poder subirse directamente a GitHub Pages y funcionar abriendo:
+
+https://usuario.github.io/nombre-del-repositorio/
+
+ESTRUCTURA DEL PROYECTO
+
+Crear esta estructura:
+
+ia-semaforo/
+│
+├── index.html
+├── README.md
+│
+├── css/
+│   └── styles.css
+│
+├── js/
+│   ├── questions.js
+│   ├── app.js
+│   └── results.js
+│
+└── assets/
+└── favicon.svg
+
+FUNCIONAMIENTO GENERAL
+
+La aplicación debe tener un flujo de una sola página o varias secciones dentro de index.html:
+
+1. Pantalla de bienvenida
+2. Pantalla de preguntas
+3. Pantalla de resultados individuales
+4. Pantalla de reflexión final
+
+No usar frameworks.
+
+PANTALLA DE BIENVENIDA
+
+Debe mostrar:
+
+Título:
+“Semáforo de confianza en la IA”
+
+Subtítulo:
+“Una dinámica para reflexionar hasta dónde dejaríamos que la inteligencia artificial influya en nuestras decisiones personales.”
+
+Campo opcional:
+“Nombre o apodo”
+
+El nombre no se debe enviar a ningún servidor. Solo se usará localmente para personalizar el resultado.
+
+Botón:
+“Comenzar dinámica”
+
+También debe incluir una nota pequeña:
+“Tus respuestas se guardan únicamente en este dispositivo.”
+
+PANTALLA DE PREGUNTAS
+
+Mostrar una pregunta a la vez.
+
+Cada pregunta debe incluir:
+
+* Número de pregunta
+* Título corto
+* Pregunta principal
+* Escenario
+* Pregunta de reflexión
+
+Opciones de respuesta tipo semáforo:
+
+🟢 Verde:
+“Sí confiaría”
+Valor: 2 puntos
+
+🟡 Amarillo:
+“Solo con supervisión”
+Valor: 1 punto
+
+🔴 Rojo:
+“No confiaría”
+Valor: 0 puntos
+
+Después de seleccionar una respuesta, debe habilitarse el botón:
+“Siguiente”
+
+También debe haber una barra de progreso:
+Pregunta 1 de 10
+
+Al terminar la última pregunta, mostrar botón:
+“Ver mi resultado”
+
+PREGUNTAS
+
+Usar estas preguntas en js/questions.js:
+
+const questions = [
+{
+id: 1,
+title: "Alimentación total",
+question: "¿Dejarías que una IA controle completamente tu alimentación diaria?",
+scenario: "La IA tiene acceso a tus datos de salud, sueño, actividad física y análisis médicos. Diseña tu dieta perfecta para mejorar tu salud, pero no toma en cuenta tus gustos, antojos, presupuesto ni momentos sociales. Solo evita alergias o riesgos médicos.",
+reflection: "¿La salud justifica perder libertad de elección?",
+category: "Salud y cuerpo"
+},
+{
+id: 2,
+title: "Alimentación parcial",
+question: "¿Aceptarías que una IA limite alimentos que considera dañinos para ti?",
+scenario: "La IA no decide todo tu menú, pero puede bloquear o restringir ciertos alimentos si detecta que afectan tu salud, energía o rendimiento.",
+reflection: "¿Dónde termina la recomendación y empieza el control?",
+category: "Salud y cuerpo"
+},
+{
+id: 3,
+title: "Sueño y productividad",
+question: "¿Permitirías que una IA controle tu horario para hacerte más productivo?",
+scenario: "La IA decide a qué hora debes dormir, despertar, estudiar, descansar y hacer ejercicio. También puede bloquear aplicaciones si detecta que afectan tu rendimiento.",
+reflection: "¿Preferirías libertad aunque seas menos productivo?",
+category: "Productividad"
+},
+{
+id: 4,
+title: "Redes sociales",
+question: "¿Aceptarías que una IA bloquee contenido que afecta tu atención o autoestima?",
+scenario: "La IA analiza tus hábitos digitales y bloquea TikTok, Instagram o ciertos contenidos cuando detecta que reducen tu concentración, aumentan ansiedad o afectan tu autoestima.",
+reflection: "¿La IA debería protegerte de tus propios hábitos?",
+category: "Vida digital"
+},
+{
+id: 5,
+title: "Dinero personal",
+question: "¿Dejarías que una IA limite tus compras impulsivas?",
+scenario: "La IA administra tu presupuesto, detecta patrones de gasto y puede impedir compras que considera innecesarias o dañinas para tus metas financieras.",
+reflection: "¿La estabilidad económica vale perder espontaneidad?",
+category: "Finanzas personales"
+},
+{
+id: 6,
+title: "Relaciones personales",
+question: "¿Confiarías en una IA para decirte qué responder en una discusión personal?",
+scenario: "La IA analiza tus mensajes y te recomienda qué decirle a tu pareja, familia o amigos para evitar conflictos o mejorar la comunicación.",
+reflection: "¿Una respuesta correcta sigue siendo auténtica si la escribió una IA?",
+category: "Relaciones"
+},
+{
+id: 7,
+title: "Salud mental",
+question: "¿Permitirías que una IA intervenga si detecta tristeza, ansiedad o estrés?",
+scenario: "La IA analiza tus mensajes, búsquedas, sueño y actividad. Si detecta señales de riesgo emocional, modifica tus notificaciones, agenda o recomienda hablar con alguien.",
+reflection: "¿Cuidado personalizado o vigilancia emocional?",
+category: "Bienestar emocional"
+},
+{
+id: 8,
+title: "Carrera profesional",
+question: "¿Dejarías que una IA te diga qué carrera, empleo o proyecto deberías elegir?",
+scenario: "La IA analiza tus habilidades, calificaciones, personalidad, mercado laboral y oportunidades futuras para recomendarte el camino profesional más conveniente.",
+reflection: "¿Lo óptimo para tu futuro siempre coincide con lo que te apasiona?",
+category: "Futuro profesional"
+},
+{
+id: 9,
+title: "Ejercicio físico",
+question: "¿Aceptarías que una IA controle tu rutina de ejercicio?",
+scenario: "La IA ajusta tus entrenamientos diarios según sueño, fatiga, ritmo cardiaco, alimentación y objetivos físicos. Puede cancelar o intensificar rutinas según tus datos.",
+reflection: "¿Control inteligente o pérdida de decisión sobre tu cuerpo?",
+category: "Salud y cuerpo"
+},
+{
+id: 10,
+title: "Privacidad total",
+question: "¿Le darías a una IA acceso a tus datos personales si promete mejorar tu vida?",
+scenario: "Para darte mejores recomendaciones, la IA necesita leer tus mensajes, ubicación, compras, sueño, actividad física, historial académico y comportamiento digital.",
+reflection: "¿Cuánta privacidad entregarías a cambio de una vida más optimizada?",
+category: "Privacidad"
+}
+];
+
+CÁLCULO DE RESULTADOS
+
+Cada respuesta tiene valor:
+
+Verde = 2 puntos
+Amarillo = 1 punto
+Rojo = 0 puntos
+
+Score máximo:
+20 puntos
+
+Calcular:
+
+totalScore = suma de respuestas
+averageScore = totalScore / número de preguntas
+percentage = totalScore / score máximo * 100
+
+Niveles:
+
+0 a 7 puntos:
+“Baja confianza en la IA”
+
+8 a 14 puntos:
+“Confianza moderada en la IA”
+
+15 a 20 puntos:
+“Alta confianza en la IA”
+
+INTERPRETACIONES
+
+Si el usuario obtiene baja confianza:
+
+Título:
+“Priorizas la autonomía humana”
+
+Texto:
+“Tus respuestas muestran que prefieres mantener el control sobre tus decisiones personales. Probablemente ves la IA como una herramienta útil, pero no como una autoridad para decidir por ti. Para ti, la libertad, la privacidad y el criterio humano pesan más que la optimización automática.”
+
+Si obtiene confianza moderada:
+
+Título:
+“Aceptas la IA como apoyo, pero con límites”
+
+Texto:
+“Tus respuestas muestran una postura equilibrada. Estás dispuesto a usar IA para recibir recomendaciones, mejorar hábitos o tomar mejores decisiones, pero prefieres que exista supervisión humana. Para ti, la IA puede orientar, pero no reemplazar completamente la decisión personal.”
+
+Si obtiene alta confianza:
+
+Título:
+“Tienes alta disposición a delegar en la IA”
+
+Texto:
+“Tus respuestas muestran que estarías dispuesto a dejar que la IA influya fuertemente en distintas áreas de tu vida. Probablemente valoras la eficiencia, la salud, la productividad y la toma de decisiones basada en datos. El reto está en cuidar que la optimización no sustituya tu autonomía personal.”
+
+RESULTADOS VISUALES
+
+La pantalla de resultados debe mostrar:
+
+1. Nombre o apodo, si fue ingresado.
+2. Nivel obtenido.
+3. Score:
+   Ejemplo: 14/20 puntos
+4. Porcentaje:
+   Ejemplo: 70%
+5. Barra de confianza general.
+6. Conteo de respuestas:
+
+* Verdes
+* Amarillas
+* Rojas
+
+7. Gráfico simple de barras con CSS.
+8. Tabla o tarjetas con cada pregunta y la respuesta elegida.
+9. Análisis por categoría.
+
+ANÁLISIS POR CATEGORÍA
+
+Agrupar respuestas por categoría:
+
+* Salud y cuerpo
+* Productividad
+* Vida digital
+* Finanzas personales
+* Relaciones
+* Bienestar emocional
+* Futuro profesional
+* Privacidad
+
+Para cada categoría, mostrar:
+
+* Categoría
+* Promedio obtenido
+* Interpretación breve
+
+Ejemplo:
+
+“Salud y cuerpo: alta apertura a la IA”
+“Relaciones: baja apertura a la IA”
+“Privacidad: postura restrictiva”
+
+REFLEXIÓN FINAL
+
+Mostrar una sección titulada:
+
+“¿Dónde está tu límite?”
+
+Incluir este texto:
+
+“Tus respuestas no indican si estás a favor o en contra de la inteligencia artificial. Más bien muestran en qué áreas estás dispuesto a confiar, delegar o resistirte. La pregunta importante no es si la IA puede optimizar una decisión, sino si esa decisión todavía refleja quién eres y qué valoras.”
+
+Frase final destacada:
+
+“La IA puede optimizar decisiones, pero no debería quitarnos la responsabilidad de decidir quiénes queremos ser.”
+
+BOTONES FINALES
+
+Agregar botones:
+
+* “Reiniciar dinámica”
+* “Descargar mi resultado”
+* “Copiar resumen”
+* “Imprimir resultado”
+
+El botón “Descargar mi resultado” debe generar un archivo .txt o .json local con:
+
+* nombre
+* fecha
+* score
+* nivel
+* respuestas por pregunta
+
+El botón “Copiar resumen” debe copiar al portapapeles algo como:
+
+“Mi resultado en el Semáforo de confianza en la IA fue: Confianza moderada, con 13/20 puntos. Mi mayor apertura fue en salud y productividad, y mi mayor límite apareció en privacidad y relaciones personales.”
+
+DISEÑO VISUAL
+
+Usar estética sencilla, moderna y clara.
+
+Colores principales:
+
+* Fondo negro: #0B0B0F
+* Tarjetas: #FFFFFF
+* Texto principal: #111111
+* Texto secundario: #666666
+* Acento rojo: #D71920
+* Gris oscuro: #1A1A1F
+
+Colores de respuestas:
+
+* Verde: #2ECC71
+* Amarillo: #F1C40F
+* Rojo: #E74C3C
+
+La página debe ser responsive y verse bien en celular.
+
+Estilo deseado:
+
+* Tarjetas grandes
+* Botones grandes
+* Bordes redondeados
+* Animaciones sutiles
+* Barra de progreso
+* Buena legibilidad
+* Diseño preparado para una dinámica en clase
+
+No saturar la interfaz.
+
+ALMACENAMIENTO LOCAL
+
+Usar localStorage para guardar:
+
+* nombre del usuario
+* respuestas
+* pregunta actual
+* resultado final
+
+Si el usuario recarga la página, debe poder continuar donde se quedó.
+
+Agregar botón para borrar datos y reiniciar.
+
+ACCESIBILIDAD
+
+* Botones grandes.
+* Buen contraste.
+* No depender solamente del color; incluir texto en cada opción.
+* Debe funcionar en celular y computadora.
+
+README
+
+Crear un README.md con:
+
+1. Descripción del proyecto.
+2. Cómo abrir localmente.
+3. Cómo subir a GitHub Pages.
+4. Cómo editar preguntas en js/questions.js.
+5. Cómo reiniciar respuestas.
+6. Explicación de que no se recopilan respuestas grupales ni se usa servidor.
+7. Nota de privacidad:
+   “Todas las respuestas se guardan únicamente en el navegador del participante.”
+
+ENTREGABLE
+
+Genera todos los archivos necesarios.
+
+Después de crear el proyecto, explícame:
+
+* Cómo probarlo localmente.
+* Cómo subirlo a GitHub.
+* Cómo activar GitHub Pages.
+* Cómo compartir el link o QR con la clase.
+* Cómo modificar las preguntas.
+* Cómo funciona el cálculo del resultado.

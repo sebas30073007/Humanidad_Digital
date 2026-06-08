@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Semáforo de confianza en la IA: una dinámica de clase para reflexionar hasta dónde dejaríamos que la inteligencia artificial influya en nuestras decisiones personales." />
+  <meta name="theme-color" content="#0B0B0F" />
+  <title>Semáforo de confianza en la IA</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="app">
+
+    <!-- ===================== BIENVENIDA ===================== -->
+    <section id="screen-welcome" class="screen card active">
+      <div class="brand">
+        <span class="brand-dot brand-dot--red"></span>
+        <span class="brand-dot brand-dot--yellow"></span>
+        <span class="brand-dot brand-dot--green"></span>
+      </div>
+      <h1 class="title">Semáforo de confianza en la IA</h1>
+      <p class="subtitle">
+        Una dinámica para reflexionar hasta dónde dejaríamos que la inteligencia
+        artificial influya en nuestras decisiones personales.
+      </p>
+
+      <label class="field-label" for="username">Nombre o apodo</label>
+      <input
+        id="username"
+        class="text-input"
+        type="text"
+        maxlength="40"
+        autocomplete="off"
+        placeholder="Opcional"
+        aria-describedby="privacy-note"
+      />
+
+      <button id="btn-start" class="btn btn-primary btn-block">Comenzar dinámica</button>
+
+      <button id="btn-resume" class="btn btn-ghost btn-block" hidden>
+        Continuar donde lo dejé
+      </button>
+
+      <p id="privacy-note" class="note">
+        🔒 Tus respuestas se guardan únicamente en este dispositivo.
+      </p>
+    </section>
+
+    <!-- ===================== PREGUNTAS ===================== -->
+    <section id="screen-quiz" class="screen card" hidden>
+      <header class="quiz-header">
+        <div class="progress-meta">
+          <span id="progress-text" class="progress-text">Pregunta 1 de 10</span>
+          <span id="category-tag" class="category-tag">Categoría</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="question-body">
+        <p class="question-number" id="q-title">Título</p>
+        <h2 class="question-text" id="q-question">Pregunta</h2>
+        <div class="scenario" id="q-scenario">Escenario</div>
+        <p class="reflection" id="q-reflection">Reflexión</p>
+      </div>
+
+      <div class="options" id="options" role="radiogroup" aria-label="Opciones de respuesta">
+        <button class="option option--green" data-value="2" type="button">
+          <span class="option-light" aria-hidden="true">🟢</span>
+          <span class="option-content">
+            <span class="option-label">Sí confiaría</span>
+            <span class="option-sub">Verde · 2 puntos</span>
+          </span>
+        </button>
+        <button class="option option--yellow" data-value="1" type="button">
+          <span class="option-light" aria-hidden="true">🟡</span>
+          <span class="option-content">
+            <span class="option-label">Solo con supervisión</span>
+            <span class="option-sub">Amarillo · 1 punto</span>
+          </span>
+        </button>
+        <button class="option option--red" data-value="0" type="button">
+          <span class="option-light" aria-hidden="true">🔴</span>
+          <span class="option-content">
+            <span class="option-label">No confiaría</span>
+            <span class="option-sub">Rojo · 0 puntos</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="quiz-nav">
+        <button id="btn-back" class="btn btn-ghost">← Anterior</button>
+        <button id="btn-next" class="btn btn-primary" disabled>Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTADOS ===================== -->
+    <section id="screen-results" class="screen card" hidden>
+      <h2 class="title title--sm" id="result-greeting">Tu resultado</h2>
+
+      <div class="result-level" id="result-level-box">
+        <span class="result-level-name" id="result-level">Nivel</span>
+        <div class="result-score-line">
+          <span id="result-score" class="result-score">0/20 puntos</span>
+          <span id="result-percentage" class="result-percentage">0%</span>
+        </div>
+      </div>
+
+      <div class="confidence-bar" aria-hidden="true">
+        <div id="confidence-fill" class="confidence-fill"></div>
+      </div>
+
+      <div class="interpretation" id="interpretation">
+        <h3 id="interp-title" class="interp-title">Interpretación</h3>
+        <p id="interp-text" class="interp-text"></p>
+      </div>
+
+      <h3 class="section-heading">Tus respuestas</h3>
+      <div class="tally" id="tally">
+        <div class="tally-item tally-item--green">
+          <span class="tally-count" id="count-green">0</span>
+          <span class="tally-label">🟢 Sí confiaría</span>
+        </div>
+        <div class="tally-item tally-item--yellow">
+          <span class="tally-count" id="count-yellow">0</span>
+          <span class="tally-label">🟡 Con supervisión</span>
+        </div>
+        <div class="tally-item tally-item--red">
+          <span class="tally-count" id="count-red">0</span>
+          <span class="tally-label">🔴 No confiaría</span>
+        </div>
+      </div>
+
+      <div class="chart" id="chart" aria-label="Gráfico de respuestas"></div>
+
+      <h3 class="section-heading">Análisis por categoría</h3>
+      <div class="categories" id="categories"></div>
+
+      <h3 class="section-heading">Desglose por pregunta</h3>
+      <div class="breakdown" id="breakdown"></div>
+
+      <button id="btn-to-reflection" class="btn btn-primary btn-block">
+        Ver reflexión final →
+      </button>
+    </section>
+
+    <!-- ===================== REFLEXIÓN FINAL ===================== -->
+    <section id="screen-reflection" class="screen card" hidden>
+      <h2 class="title title--sm">¿Dónde está tu límite?</h2>
+      <p class="reflection-text">
+        Tus respuestas no indican si estás a favor o en contra de la inteligencia
+        artificial. Más bien muestran en qué áreas estás dispuesto a confiar,
+        delegar o resistirte. La pregunta importante no es si la IA puede
+        optimizar una decisión, sino si esa decisión todavía refleja quién eres
+        y qué valoras.
+      </p>
+
+      <blockquote class="final-quote">
+        “La IA puede optimizar decisiones, pero no debería quitarnos la
+        responsabilidad de decidir quiénes queremos ser.”
+      </blockquote>
+
+      <div class="final-actions">
+        <button id="btn-download" class="btn btn-secondary">⬇️ Descargar mi resultado</button>
+        <button id="btn-copy" class="btn btn-secondary">📋 Copiar resumen</button>
+        <button id="btn-print" class="btn btn-secondary">🖨️ Imprimir resultado</button>
+        <button id="btn-restart" class="btn btn-ghost">🔁 Reiniciar dinámica</button>
+      </div>
+      <p id="copy-feedback" class="note" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Dinámica estática · Sin servidor · Tus datos no salen de este dispositivo.
+  </footer>
+
+  <script src="js/questions.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
